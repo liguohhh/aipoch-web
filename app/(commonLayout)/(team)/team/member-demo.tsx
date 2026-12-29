@@ -14,7 +14,7 @@ import {
 import { useEffect, useRef } from 'react'
 import { OpenScienceLogoIcon } from '@/components/svg-icons/open-science-logo-icon'
 import { DemoAction, DemoFrame, type PointerStep, useTimeline } from './demo-frame'
-import styles from './enterprise.module.css'
+import styles from './overview.module.css'
 
 const members = [
   ['Alex Lee', 'AL', '#d6e3e7', 'Active'],

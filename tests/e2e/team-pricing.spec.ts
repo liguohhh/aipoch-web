@@ -21,7 +21,7 @@ test('the common navigation links to both canonical pages and marks the active o
   if (!isMobile) await page.setViewportSize({ width: 1024, height: 768 })
   await visit(page, '/guides/what-is-a-skill')
   let menu = await navigation(page, isMobile)
-  for (const route of ['enterprise', 'pricing']) {
+  for (const route of ['team', 'pricing']) {
     await menu.locator(`a[href="/${route}"]`).click()
     await expect(page).toHaveURL(new RegExp(`/${route}$`))
     await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
@@ -29,9 +29,15 @@ test('the common navigation links to both canonical pages and marks the active o
       `https://aipoch.com/${route}`
     )
     await expect(page.locator('header[data-nav]')).toHaveAttribute('data-nav-menu', 'closed')
-    await expect(page.locator('main h1')).toContainText(
-      route === 'enterprise' ? 'Open-Science Team' : 'Plans and pricing'
+    await expect(page.locator('main h1')).toHaveText(
+      route === 'team' ? 'Open-Science Team' : 'Plans and pricing'
     )
+    await expect(page).toHaveTitle(
+      route === 'team'
+        ? 'Open-Science Team'
+        : 'AIPOCH Open-Science Pricing – Individual and Team Plans'
+    )
+    await expect(page.locator('body')).not.toContainText(/enterprise/i)
     menu = await navigation(page, isMobile)
     await expect(menu.locator('a[aria-current="page"]')).toHaveAttribute('href', `/${route}`)
   }
@@ -40,7 +46,7 @@ test('the common navigation links to both canonical pages and marks the active o
 test('anchors, feature filtering and exclusive FAQs work after client navigation', async ({
   page
 }) => {
-  await visit(page, '/enterprise')
+  await visit(page, '/team')
   await page.getByRole('link', { name: 'Explore Team' }).click()
   await expect(page.locator('#workspace h2')).toBeInViewport()
   await page.getByRole('link', { name: 'Compare plans' }).click()
@@ -63,27 +69,31 @@ test('anchors, feature filtering and exclusive FAQs work after client navigation
   await expect(faq.first().locator('p')).toBeHidden()
   await expect(faq.nth(1).locator('p')).toBeVisible()
   await page.getByRole('link', { name: 'Explore the current Team capabilities' }).click()
-  await expect(page).toHaveURL(/\/enterprise#workspace$/)
+  await expect(page).toHaveURL(/\/team#workspace$/)
   await expect(page.locator('#workspace h2')).toBeInViewport()
 })
 
-test('the Enterprise footer and Pricing card open the shared demo form', async ({ page }) => {
-  await visit(page, '/enterprise')
+test('the Team footer and Pricing card open the shared demo form', async ({ page }) => {
+  await visit(page, '/team')
   const openers = page.getByRole('button', { name: 'Book a demo' })
   await expect(openers).toHaveCount(2)
   await openers.last().click()
   const dialog = page.getByRole('dialog', { name: 'Let’s meet your team.' })
   await expect(dialog).toBeVisible()
+  await expect(dialog).toContainText('Open-Science Team')
+  await expect(dialog).not.toContainText(/enterprise/i)
   await page.keyboard.press('Escape')
   await page.goto('/pricing')
   await openers.click()
   await expect(dialog).toBeVisible()
+  await expect(dialog).toContainText('Open-Science Team')
+  await expect(dialog).not.toContainText(/enterprise/i)
 })
 
 test('demo preview stays local and confirmation sends one request per attempt', async ({
   page
 }) => {
-  await visit(page, '/enterprise')
+  await visit(page, '/team')
   const opener = page.getByRole('button', { name: 'Book a demo' }).first()
   const dialog = page.getByRole('dialog')
   const preview = dialog.getByRole('button', { name: 'Preview demo request' })
@@ -157,7 +167,7 @@ test('the narrow layout keeps the artwork, plan lists and links inside the viewp
 }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' })
   await page.setViewportSize({ width: 320, height: 780 })
-  await visit(page, '/enterprise')
+  await visit(page, '/team')
   await expect(page.getByRole('img', { name: /assigning a member seat/ })).toContainText(
     '4 of 12 seats assigned'
   )

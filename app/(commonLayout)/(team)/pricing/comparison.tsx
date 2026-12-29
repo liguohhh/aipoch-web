@@ -43,14 +43,14 @@ export function Comparison() {
   const [differences, setDifferences] = useState(false)
   const tables = groups.map(({ name, features }) => ({
     name,
-    rows: features.filter(([, individual, enterprise]) => !differences || individual !== enterprise)
+    rows: features.filter(([, individual, team]) => !differences || individual !== team)
   }))
   const count = tables.reduce((total, { rows }) => total + rows.length, 0)
 
   return (
     <section id="compare" className={styles.compare} aria-labelledby="compare-title">
       <div className={styles.heading}>
-        <h2 id="compare-title">Compare Individual and Enterprise plans</h2>
+        <h2 id="compare-title">Compare Individual and Team plans</h2>
         <p>
           The same Open-Science workbench.
           <br />A different way to organize your team.
@@ -81,15 +81,15 @@ export function Comparison() {
                   <tr>
                     <th scope="col">{name}</th>
                     <th scope="col">Individual</th>
-                    <th scope="col">Enterprise</th>
+                    <th scope="col">Team</th>
                   </tr>
                 </thead>
                 <tbody>
-                  {rows.map(([label, individual, enterprise]) => (
+                  {rows.map(([label, individual, team]) => (
                     <tr key={label}>
                       <th scope="row">{label}</th>
                       <FeatureValue value={individual} />
-                      <FeatureValue value={enterprise} />
+                      <FeatureValue value={team} />
                     </tr>
                   ))}
                 </tbody>
@@ -99,10 +99,7 @@ export function Comparison() {
         <p className="mt-[26px] text-xs text-[#6b6b66]">
           Team Skill and Specialist markets, managed MCP services and expanded notebook features are
           planned.{' '}
-          <Link
-            href="/enterprise#workspace"
-            className="underline underline-offset-4 hover:text-black"
-          >
+          <Link href="/team#workspace" className="underline underline-offset-4 hover:text-black">
             Explore the current Team capabilities
           </Link>
           .

@@ -15,6 +15,6 @@ export function FooterByRoute({
   children: ReactNode
 }) {
   const pathname = usePathname()
-  if (pathname === '/' || isTeamPage(pathname)) return home
+  if (pathname === '/' || pathname === '/darwin' || isTeamPage(pathname)) return home
   return usesContentPageDesign(pathname) ? content : children
 }

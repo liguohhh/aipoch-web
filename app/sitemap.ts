@@ -21,7 +21,8 @@ import { fetchOpenScienceDownloadManifest } from '@/service/open-science-downloa
 import { fetchUseCaseSitemapEntries } from '@/service/open-science-use-cases.server'
 import { fetchOpenScienceWikiSitemap } from '@/service/wiki-sitemap'
 
-const TEAM_DEMO_LAST_MODIFIED = '2026-12-28'
+const DARWIN_PAGE_LAST_MODIFIED = '2026-12-29'
+const TEAM_PAGES_LAST_MODIFIED = '2026-12-29'
 const AGENT_SKILLS_LAST_MODIFIED = '2026-09-11'
 const OPEN_SCIENCE_DOWNLOAD_LAST_MODIFIED = '2026-11-25'
 const OPEN_SCIENCE_USE_CASES_LAST_MODIFIED = '2026-12-10'
@@ -148,10 +149,16 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       changeFrequency: 'weekly',
       priority: 0.8
     }),
-    ...['/enterprise', '/pricing'].map((path) =>
+    withReliableLastModified({
+      url: `${SITE_DOMAIN}/darwin`,
+      lastModified: DARWIN_PAGE_LAST_MODIFIED,
+      changeFrequency: 'monthly',
+      priority: 0.8
+    }),
+    ...['/team', '/pricing'].map((path) =>
       withReliableLastModified({
         url: `${SITE_DOMAIN}${path}`,
-        lastModified: TEAM_DEMO_LAST_MODIFIED,
+        lastModified: TEAM_PAGES_LAST_MODIFIED,
         changeFrequency: 'monthly',
         priority: 0.8
       })

@@ -2,7 +2,7 @@
 
 import { Check, ChevronDown, Search } from 'lucide-react'
 import { DemoAction, DemoFrame, type PointerStep, useTimeline } from './demo-frame'
-import styles from './enterprise.module.css'
+import styles from './overview.module.css'
 
 const title = 'Molecular structure literature review'
 const description = 'Sample case for previewing the case list.'

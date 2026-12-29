@@ -165,7 +165,7 @@ export function Navbar() {
         className={cn(
           'relative z-[2] mx-auto flex w-full items-center justify-between px-4 py-5',
           pathname === '/' || isContentPage || isTeam
-            ? 'max-w-[1440px] sm:px-10 lg:px-16'
+            ? 'max-w-[1440px] sm:px-10 min-[68rem]:px-16'
             : 'max-w-[1320px] sm:px-[clamp(16px,4vw,40px)]'
         )}
         onMouseLeave={() => setOpenDesktopMenu(null)}
@@ -195,7 +195,7 @@ export function Navbar() {
                   className={cn(
                     'rounded-[8px] px-2 xl:px-[13px] py-[9px] text-[13px] font-semibold leading-none transition-colors',
                     isDark ? 'text-white/65 hover:text-white' : 'text-black/60 hover:text-black',
-                    isTeam && isActive && 'text-inherit'
+                    (isTeam || pathname === '/darwin') && isActive && 'text-inherit'
                   )}
                 >
                   {item.label}

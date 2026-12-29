@@ -37,17 +37,18 @@ describe('navbar', () => {
     expect(currentLink?.[0]).not.toMatch(/\sbg-\[#f3f3f3\]/)
   })
 
-  test('replaces Product with Use Cases and makes Benchmark a direct link', () => {
+  test('places Darwin immediately before Use Cases and keeps Benchmark a direct link', () => {
     mockPathname = '/'
     const html = renderToStaticMarkup(<Navbar />)
 
     expect(navItems.map((item) => item.label)).toEqual([
       'Open-Science',
+      'Darwin',
       'Use Cases',
       'Agent Skills',
       'Benchmark',
       'Blog',
-      'Enterprise',
+      'Team',
       'Pricing'
     ])
     expect(html).toContain('href="/open-science/use-cases"')
@@ -133,7 +134,7 @@ describe('navbar', () => {
       /<a[^>]*href="\/open-science\/download"[^>]*>Download<\/a>/
     )?.[0]
 
-    expect(plainLinks).toHaveLength(7)
+    expect(plainLinks).toHaveLength(8)
     expect(plainLinks.every((link) => !link.includes('bg-'))).toBe(true)
     expect(plainLinks.every((link) => !link.includes('hover:bg-'))).toBe(true)
     expect(navbarSource).not.toContain("[&_a[aria-current='page']]")

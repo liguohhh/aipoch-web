@@ -1,0 +1,234 @@
+.journey {
+  height: 440svh;
+  font:
+    400 12px / 1.7 Arial,
+    Helvetica,
+    sans-serif;
+}
+
+.stage {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  overflow: hidden;
+  isolation: isolate;
+  background:
+    radial-gradient(ellipse at 18% 12%, #f6f6f4, transparent 58%),
+    linear-gradient(135deg, #f0f0ed, #e4e3de);
+}
+
+.fibers,
+.bust,
+.wordmark {
+  position: absolute;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+  user-select: none;
+}
+
+.fibers {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.bust {
+  opacity: 0;
+  width: 1672px;
+  max-width: none;
+  height: auto;
+  transform-origin: top left;
+}
+
+.wordmark {
+  opacity: 0;
+  top: 9%;
+  left: 7%;
+  color: rgb(115 103 97 / 16%);
+  font:
+    700 23vw / 0.87 "Arial Narrow",
+    "Helvetica Neue",
+    Arial,
+    sans-serif;
+  letter-spacing: -1.6vw;
+  text-indent: -0.055em;
+}
+
+.opening,
+.building,
+.final {
+  position: absolute;
+  left: 7%;
+  max-width: 86%;
+  pointer-events: none;
+}
+
+.opening {
+  top: 22%;
+}
+
+.building {
+  opacity: 0;
+  bottom: 25%;
+}
+
+.eyebrow {
+  margin-bottom: 24px;
+  font-size: 8px;
+  line-height: 12px;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+}
+
+.stage :is(h1, h2) {
+  font:
+    400 clamp(62px, 7vw, 114px) / 1.02 Baskerville,
+    "Times New Roman",
+    serif;
+  letter-spacing: -0.035em;
+}
+
+.stage em,
+.opening span {
+  display: block;
+  padding-block: 0.07em;
+}
+
+.stage em {
+  margin-top: -0.07em;
+}
+
+.subtitle {
+  margin-top: 26px;
+}
+
+.final {
+  opacity: 0;
+  bottom: 17%;
+  font-size: 13px;
+}
+
+.final img {
+  width: 132px;
+  margin-bottom: 26px;
+}
+
+.final h2 {
+  display: flex;
+  align-items: baseline;
+  gap: 0.25em;
+  margin-bottom: 18px;
+}
+
+.final h2 span {
+  font-size: 0.68em;
+  letter-spacing: -0.035em;
+}
+
+.cue {
+  position: absolute;
+  bottom: calc(24px + var(--cue-offset, var(--nav-h)));
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px;
+  font-size: 11px;
+  letter-spacing: 0.5px;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.cue span {
+  font-size: 16px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .opening .eyebrow,
+  .opening span,
+  .opening em,
+  .subtitle {
+    animation: arrive 900ms ease both;
+  }
+
+  .opening span {
+    animation-delay: 150ms;
+  }
+  .opening em {
+    animation-delay: 300ms;
+  }
+  .subtitle {
+    animation-delay: 550ms;
+  }
+}
+
+@keyframes arrive {
+  from {
+    opacity: 0;
+    transform: translateY(22px);
+  }
+}
+
+@media (max-width: 700px) {
+  .journey {
+    height: 380svh;
+  }
+  .wordmark {
+    top: 20%;
+    font-size: 22vw;
+    letter-spacing: -1.4vw;
+  }
+  .stage :is(h1, h2) {
+    font-size: clamp(36px, 11.3vw, 62px);
+  }
+  .building {
+    bottom: 24%;
+  }
+  .final {
+    bottom: 19%;
+    font-size: 12px;
+  }
+  .final img {
+    width: 116px;
+    margin-bottom: 22px;
+  }
+  .subtitle {
+    font-size: 11px;
+  }
+}
+
+@media (max-height: 540px) {
+  .stage :is(h1, h2) {
+    font-size: min(9vw, 11svh);
+  }
+  .opening {
+    top: 32%;
+  }
+  .eyebrow,
+  .final img {
+    margin-bottom: 10px;
+  }
+  .final {
+    bottom: 20%;
+  }
+  .cue {
+    bottom: calc(4px + var(--cue-offset, var(--nav-h)));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .journey {
+    height: 230svh;
+  }
+}
+
+@media (scripting: none) {
+  .journey {
+    height: auto;
+  }
+  .cue {
+    display: none;
+  }
+}

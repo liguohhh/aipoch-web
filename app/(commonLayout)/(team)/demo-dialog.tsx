@@ -109,7 +109,7 @@ export function DemoProvider({ children }: { children: ReactNode }) {
             ×
           </button>
           <div hidden={Boolean(preview) || received}>
-            <div className={styles.eyebrow}>Open-Science Team / Enterprise</div>
+            <div className={styles.eyebrow}>Open-Science Team</div>
             <h2 id="demo-title">Let’s meet your team.</h2>
             <p>
               Tell us a little about your team. We’ll explore how Team can fit your research

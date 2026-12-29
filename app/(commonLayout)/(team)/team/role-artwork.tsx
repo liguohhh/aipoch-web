@@ -1,7 +1,7 @@
 'use client'
 
 import { type ReactNode, useState } from 'react'
-import styles from './enterprise.module.css'
+import styles from './overview.module.css'
 
 export function RoleArtwork({ title, children }: { title: string; children: ReactNode }) {
   const [inspect, setInspect] = useState(false)

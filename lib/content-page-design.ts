@@ -1,5 +1,5 @@
 export function isTeamPage(pathname: string) {
-  return pathname === '/enterprise' || pathname === '/pricing'
+  return pathname === '/team' || pathname === '/pricing'
 }
 
 /** Pages using the shared editorial Figma navigation and footer styles. */

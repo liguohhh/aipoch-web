@@ -5,14 +5,14 @@ export const questions = [
       'Yes. The Open-Science desktop software is free and open source. You configure your own model provider. Any model API fees or external services are paid separately to those providers.'
   },
   {
-    question: 'What does the Enterprise plan add?',
+    question: 'What does the Team plan add?',
     answer:
       'Open-Science Team gives your organization a central place to manage licenses, members, seats, device access, models and quotas. It also adds an organization library for sharing and importing .science research packages.'
   },
   {
-    question: 'How is Enterprise pricing determined?',
+    question: 'How is Team pricing determined?',
     answer:
-      'Enterprise is a paid plan with a custom quote. We prepare a quote around your organization’s requirements, including team size, deployment, licensing, support and model usage. Book a demo to discuss the right setup for your team.'
+      'We quote Open-Science Team based on your team size, deployment, licensing, support and model usage. Book a demo to discuss the right setup for your team.'
   },
   {
     question: 'Can researchers keep using the desktop app?',
@@ -22,7 +22,7 @@ export const questions = [
   {
     question: 'Are team Skills, Specialists and MCP included?',
     answer:
-      'These organization-level sharing and management capabilities are on the Team roadmap. They are not listed as available Enterprise features in this preview. Existing desktop Skills and Connectors remain part of Open-Science.'
+      'These organization-level sharing and management capabilities are planned for a future release of Open-Science Team. Existing desktop Skills and Connectors remain part of Open-Science.'
   },
   {
     question: 'What will we cover in the demo?',

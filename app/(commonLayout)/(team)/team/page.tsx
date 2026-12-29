@@ -5,9 +5,9 @@ import { createPageMetadata } from '@/lib/page-metadata'
 import { BookDemoButton } from '../demo-dialog'
 import team from '../team.module.css'
 import { Closing, TeamPage } from '../team-page'
-import styles from './enterprise.module.css'
 import { HeroDemo, SeatDemo } from './member-demo'
 import { ModelDemo } from './model-demo'
+import styles from './overview.module.css'
 import { ResearchDemo } from './research-demo'
 import { RoleArtwork } from './role-artwork'
 import {
@@ -17,10 +17,10 @@ import {
 } from './role-illustrations'
 
 export const metadata = createPageMetadata({
-  title: 'AIPOCH Open-Science Team – AI Model Access for Research Teams',
+  title: 'Open-Science Team',
   description:
     'Manage team seats, AI model access, and usage quotas in one place. Share .science packages in a team-wide library so researchers can find and review each other’s work.',
-  canonical: `${SITE_DOMAIN}/enterprise`
+  canonical: `${SITE_DOMAIN}/team`
 })
 
 const roles = [
@@ -65,16 +65,12 @@ const roadmap = [
   }
 ]
 
-export default function EnterprisePage() {
+export default function TeamOverviewPage() {
   return (
     <TeamPage>
       <section className={styles.hero}>
         <div className={team.eyebrow}>AIPOCH / Open-Science Team</div>
-        <h1>
-          Open-Science Team
-          <br />
-          for research teams
-        </h1>
+        <h1>Open-Science Team</h1>
         <p className={styles.lead}>
           Manage seats, model access, and usage quotas in one place. Give your team a shared library
           of .science packages.
@@ -158,7 +154,7 @@ export default function EnterprisePage() {
         <div className={styles.roadmapGrid}>
           {roadmap.map(({ art, title, description }) => (
             <article key={art}>
-              <Image src={`/enterprise/${art}.png`} width={112} height={112} alt="" />
+              <Image src={`/team/${art}.png`} width={112} height={112} alt="" />
               <h3>{title}</h3>
               <p>{description}</p>
             </article>

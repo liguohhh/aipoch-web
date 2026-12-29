@@ -1,0 +1,452 @@
+.page {
+  --panel: #f2f0eb;
+  --ink: #111;
+  --secondary: #61615c;
+  color: var(--ink);
+  background: #f6f6f4;
+}
+
+.content {
+  --gutter: 64px;
+  width: min(1440px, 100% - 2 * var(--gutter));
+  margin-inline: auto;
+}
+
+.content h2 {
+  font:
+    400 36px / 38px Georgia,
+    serif;
+  letter-spacing: -0.9px;
+}
+
+.content em {
+  display: block;
+  margin-top: 2px;
+}
+
+.content h3 {
+  font:
+    400 22px / 30px Georgia,
+    serif;
+  text-wrap: balance;
+}
+
+.content p {
+  font-size: 16px;
+  line-height: 26px;
+  color: var(--secondary);
+}
+
+.content a {
+  display: inline-flex;
+  gap: 4px;
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 500;
+}
+
+.content a:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.page :focus-visible {
+  outline: 2px solid var(--secondary);
+  outline-offset: 5px;
+}
+
+.about {
+  min-height: calc(100svh - var(--nav-h));
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding-block: 56px;
+}
+
+.about > p,
+.workflow > p {
+  max-width: 620px;
+  margin-top: 24px;
+}
+
+.studies {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 24px;
+  margin-top: 56px;
+}
+
+.studies svg {
+  display: block;
+  width: 100%;
+  height: clamp(210px, 29vh, 300px);
+  margin-bottom: 32px;
+  background: var(--panel);
+  overflow: hidden;
+}
+
+.studies h3 {
+  min-height: 60px;
+}
+
+.studies p,
+.availability p {
+  font-size: 14px;
+  line-height: 20px;
+  margin-top: 16px;
+}
+
+.workflow {
+  padding-block: 64px;
+}
+
+.workflow > p {
+  margin-top: 20px;
+}
+
+.plots {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 56px 40px;
+  margin-top: 56px;
+}
+
+.plots p {
+  margin-block: 12px 20px;
+  max-width: 52ch;
+}
+
+.plots svg {
+  display: block;
+  width: 100%;
+  padding: 24px;
+  margin-bottom: 24px;
+  background: var(--panel);
+  font:
+    16px Arial,
+    sans-serif;
+}
+
+.plots [role="slider"] {
+  cursor: ns-resize;
+  touch-action: none;
+}
+
+.plots [role="slider"]:focus-visible {
+  outline: none;
+  stroke: var(--ink);
+}
+
+.workspace {
+  padding-block: 96px 32px;
+  display: grid;
+  grid-template-columns: minmax(0, 14fr) minmax(0, 9fr);
+  gap: 48px;
+  align-items: center;
+}
+
+.workspace h2 {
+  margin-bottom: 28px;
+}
+
+.workspace p {
+  margin-bottom: 24px;
+}
+
+.brands {
+  display: grid;
+  place-items: center;
+  background: var(--panel);
+  aspect-ratio: 1.4;
+  padding: clamp(24px, 4vw, 56px);
+  min-width: 0;
+}
+
+.brands > div {
+  width: min(100%, 580px);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 20px minmax(0, 1.38fr);
+  gap: clamp(16px, 2.2vw, 30px);
+  align-items: center;
+  text-align: center;
+  color: #a4a5a1;
+  font:
+    300 22px / 1 Arial,
+    sans-serif;
+}
+
+.brands img {
+  width: 100%;
+  height: auto;
+}
+
+.future {
+  padding-block: 88px;
+  max-width: 880px;
+  margin-inline: auto;
+}
+
+.future h2 {
+  line-height: 42px;
+  margin-bottom: 32px;
+  text-wrap: balance;
+}
+
+.future p {
+  line-height: 28px;
+  text-wrap: pretty;
+}
+
+.future p + p {
+  margin-top: 28px;
+}
+
+.future strong {
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.availability {
+  padding-block: 72px 88px;
+}
+
+.resources {
+  margin-top: 40px;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 40px;
+}
+
+.resources article {
+  display: grid;
+  grid-template-rows: auto auto minmax(40px, 1fr) auto;
+  gap: 16px;
+  align-content: start;
+  justify-items: start;
+}
+
+.resources article > span {
+  color: #6b6b66;
+  text-transform: uppercase;
+  font:
+    500 10px / 14px var(--font-mono),
+    monospace;
+  letter-spacing: 2.4px;
+}
+
+.resources p {
+  margin-top: 0;
+  max-width: 38ch;
+}
+
+@media (max-width: 1199px) {
+  .content {
+    --gutter: 40px;
+  }
+}
+
+@media (max-width: 1000px) {
+  .studies {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    margin-top: 48px;
+  }
+  .studies svg {
+    height: auto;
+    aspect-ratio: 4 / 3;
+    margin-bottom: 24px;
+  }
+  .studies p {
+    margin-top: 12px;
+  }
+}
+
+@media (max-width: 800px) {
+  .about {
+    padding-block: 64px;
+  }
+  .workflow {
+    padding-block: 48px;
+  }
+  .plots,
+  .resources,
+  .workspace {
+    grid-template-columns: 1fr;
+  }
+  .plots {
+    margin-top: 40px;
+    gap: 40px;
+  }
+  .workspace {
+    padding-block: 56px 24px;
+    gap: 24px;
+  }
+  .brands {
+    order: 1;
+  }
+  .future {
+    padding-block: 56px;
+  }
+  .future h2 {
+    font-size: 30px;
+    line-height: 36px;
+    margin-bottom: 24px;
+  }
+  .availability {
+    padding-block: 40px 56px;
+  }
+  .resources {
+    gap: 32px;
+    margin-top: 32px;
+  }
+  .resources article {
+    grid-template-rows: auto;
+    gap: 12px;
+  }
+}
+
+@media (max-width: 767px) {
+  .content {
+    --gutter: 20px;
+  }
+}
+
+@media (max-width: 540px) {
+  .studies {
+    grid-template-columns: 1fr;
+  }
+  .studies svg {
+    max-width: 320px;
+    margin: 0 auto 20px;
+  }
+  .studies h3 {
+    min-height: 0;
+  }
+  .plots svg {
+    padding: 12px;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .wafer,
+  .float,
+  .lens,
+  .trace {
+    animation: lift 7.2s ease-in-out infinite;
+  }
+  .float {
+    animation-name: float;
+  }
+  .lens {
+    animation-name: inspect;
+  }
+  .trace {
+    animation-name: draw;
+    stroke-dasharray: 1;
+  }
+  .scan {
+    animation: scan 6s linear infinite;
+  }
+  .point {
+    animation: detect 6s linear infinite backwards;
+  }
+  .ridge {
+    animation: surface 8s ease-in-out infinite backwards;
+  }
+  .curve {
+    animation: draw 8s ease-in-out infinite;
+    stroke-dasharray: 1;
+  }
+
+  .plots svg:is(:focus-within, :hover) .curve {
+    animation: none;
+  }
+
+  @supports (animation-timeline: view()) {
+    .studies article,
+    .plots article,
+    .workspace,
+    .brands img,
+    .future,
+    .availability {
+      animation: enter linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 30%;
+    }
+  }
+}
+
+@keyframes enter {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+}
+@keyframes lift {
+  33%,
+  50% {
+    transform: translateY(var(--lift));
+  }
+}
+@keyframes float {
+  0%,
+  92%,
+  100% {
+    transform: translateY(10px);
+  }
+  33%,
+  50% {
+    transform: none;
+  }
+}
+@keyframes inspect {
+  0%,
+  92%,
+  100% {
+    transform: translate(-24px, 14px);
+  }
+  33%,
+  50% {
+    transform: translate(14px, -6px);
+  }
+}
+@keyframes draw {
+  0%,
+  94%,
+  100% {
+    stroke-dashoffset: 1;
+  }
+  35%,
+  56% {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes scan {
+  0% {
+    transform: translateX(120px);
+  }
+  70%,
+  100% {
+    transform: translateX(520px);
+  }
+}
+@keyframes detect {
+  0%,
+  99%,
+  100% {
+    opacity: 0.12;
+  }
+  1%,
+  45% {
+    opacity: 0.85;
+  }
+}
+@keyframes surface {
+  0%,
+  100% {
+    opacity: 0;
+  }
+  14%,
+  50% {
+    opacity: 1;
+  }
+}

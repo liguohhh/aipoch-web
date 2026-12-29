@@ -10,9 +10,9 @@ import styles from './pricing.module.css'
 import { PricingFaq } from './pricing-faq'
 
 export const metadata = createPageMetadata({
-  title: 'AIPOCH Open-Science Pricing – Individual and Enterprise Plans',
+  title: 'AIPOCH Open-Science Pricing – Individual and Team Plans',
   description:
-    'Compare the free AIPOCH Open-Science desktop app with the Enterprise plan for research teams. Model provider fees may apply. Enterprise pricing is custom.',
+    'Compare the free AIPOCH Open-Science desktop app with Open-Science Team. Model provider fees may apply. Team pricing is custom.',
   canonical: `${SITE_DOMAIN}/pricing`
 })
 
@@ -31,7 +31,7 @@ export default function PricingPage() {
         <section className={styles.hero}>
           <div className={team.eyebrow}>AIPOCH Open-Science</div>
           <h1>Plans and pricing</h1>
-          <p>Compare the free desktop app with Open-Science Team for research teams.</p>
+          <p>Compare the free desktop app with Open-Science Team.</p>
         </section>
         <section aria-label="Pricing plans">
           <div className={styles.cards}>
@@ -47,7 +47,7 @@ export default function PricingPage() {
               </p>
               <p className={styles.price}>Free</p>
               <DownloadButton />
-              <h3>Everything you need to get started:</h3>
+              <h3>Everything you need to get started</h3>
               <ul>
                 <li>Open-source, local-first desktop workspace</li>
                 <li>Bring your own model provider and API key</li>
@@ -59,14 +59,14 @@ export default function PricingPage() {
             </article>
             <article className={styles.plan}>
               <div className={styles.tag}>
-                <h2>Enterprise</h2>
+                <h2>Team</h2>
                 <span className={team.eyebrow}>Open-Science Team</span>
               </div>
               <p>Manage team seats, model access, and a shared library of .science packages.</p>
               <p className={styles.price}>Custom pricing</p>
               <BookDemoButton />
               <p className={styles.note}>No payment details are needed to book a demo.</p>
-              <h3>Open-Science, plus a Team for your team:</h3>
+              <h3>Additional features in Team</h3>
               <ul>
                 <li>Central organization and license management</li>
                 <li>Member accounts, seats and device authorization</li>
@@ -88,7 +88,7 @@ export default function PricingPage() {
               Start exploring. <span>Or bring the whole team.</span>
             </>
           }
-          description="Download Open-Science for your own research, or see what a shared Team could look like for your team."
+          description="Download Open-Science for your own research, or explore Open-Science Team with your colleagues."
         >
           <DownloadButton />
         </Closing>

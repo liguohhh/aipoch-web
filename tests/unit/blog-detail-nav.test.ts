@@ -148,7 +148,7 @@ describe('blog detail publication metadata', () => {
       const html = await renderBlogDetail(post)
       const schemas = articleSchemas(html)
       const webpage = schemas.find((schema) => schema['@type'] === 'WebPage')
-      expect(webpage.dateModified).toBe('2026-12-25')
+      expect(webpage.dateModified).toBe('2026-12-29')
       for (const schema of schemas.filter((schema) =>
         ['WebPage', 'Article', 'BlogPosting'].includes(schema['@type'])
       )) {
